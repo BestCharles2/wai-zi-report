@@ -1,0 +1,10 @@
+# 外資盤前／盤後報告 — Crontab 排程範例（台北時間 Asia/Taipei）
+CRON_TZ=Asia/Taipei
+
+# 1. 每分鐘執行一次本地排程檢查（內部僅在盤前 08:30、盤後 14:55–21:30 退避時窗、匯率 17:30–23:30 每 30 分鐘才對外爬取）
+* * * * * cd /home/antigravity/wai-zi-report && /usr/bin/python3 cli.py tick >> /home/antigravity/wai-zi-report/data/cron.log 2>&1
+
+# 2. 若需獨立執行優分析 TUMD（tumd-pan-qian-0815），週一至週六 08:15 由具備登入態的 agent 讀取 TM 並呼叫：
+#    curl -X POST http://127.0.0.1:8787/api/record-tumd \
+#      -H "Content-Type: application/json" \
+#      -d '{"reportDate":"2026-12-26","dataDate":"2026-12-25","taiex":{"close":...,"tm":...},"txf":{"close":...,"tm":...},"otc":{"close":...,"tm":...}}'

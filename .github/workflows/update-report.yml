@@ -1,0 +1,101 @@
+name: Update Foreign Investor Report
+
+on:
+  schedule:
+    # GitHub Actions 使用 UTC 時間（台北時間 = UTC+8）
+    # 1. 盤前：週一至週六台北 08:35（UTC 00:35）
+    - cron: '35 0 * * 1-6'
+    # 2. 盤後與退避檢查：週一至週五台北 15:05、15:30、16:15（UTC 07:05、07:30、08:15）
+    - cron: '5,30 7 * * 1-5'
+    - cron: '15 8 * * 1-5'
+    # 3. 盤後補齊＋央行匯率檢查：週一至週五台北 17:35、18:10、19:00、21:00（UTC 09:35、10:10、11:00、13:00）
+    - cron: '35 9 * * 1-5'
+    - cron: '10 10 * * 1-5'
+    - cron: '0 11,13 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '更新模式（auto=依台北時間自動判斷 / premarket / postmarket / fx / all）'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - premarket
+          - postmarket
+          - fx
+          - all
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wai-zi-report-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Taipei
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch latest market data
+        run: |
+          MODE="${{ github.event.inputs.mode || 'auto' }}"
+          python3 - "$MODE" <<'PY'
+          import sys, json
+          import db, scheduler, calculator as calc
+
+          db.init_db()
+          mode = sys.argv[1]
+          t = scheduler.now_tpe()
+          hm = (t.hour, t.minute)
+          res = {"now_tpe": t.isoformat(timespec="seconds"), "mode": mode}
+
+          if mode == "premarket":
+              res["premarket"] = scheduler.run_premarket_check(force=True)
+          elif mode == "postmarket":
+              res["postmarket"] = scheduler.run_postmarket_check(force=True)
+          elif mode == "fx":
+              res["fx"] = scheduler.run_fx_check(force=True)
+          elif mode == "all":
+              res["premarket"] = scheduler.run_premarket_check(force=True)
+              res["postmarket"] = scheduler.run_postmarket_check(force=True)
+              res["fx"] = scheduler.run_fx_check(force=True)
+          else:
+              # auto 模式：依台北時窗執行，且遵循已取得不重查規則
+              if t.weekday() < 6 and (8, 0) <= hm < (14, 55):
+                  res["premarket"] = scheduler.run_premarket_check()
+              if calc.is_trading_day(t.date()) and (14, 55) <= hm < (21, 30):
+                  res["postmarket"] = scheduler.run_postmarket_check()
+              if calc.is_trading_day(t.date()) and (17, 30) <= hm <= (23, 30):
+                  res["fx"] = scheduler.run_fx_check()
+
+          print(json.dumps(res, ensure_ascii=False, indent=2, default=str))
+          PY
+
+      - name: Render static reports (README / REPORT.md / SVG / HTML)
+        run: |
+          python3 render_static.py
+          python3 -c "import sqlite3; c=sqlite3.connect('data/reports.db'); c.execute('PRAGMA wal_checkpoint(TRUNCATE);'); c.execute('PRAGMA journal_mode=DELETE;'); c.close()"
+          rm -f data/reports.db-wal data/reports.db-shm
+
+      - name: Commit and push if changed
+        run: |
+          if [ -z "$(git status --porcelain -- data/reports.db data/display_payload.json REPORT.md README.md docs/fx_6m.svg docs/index.html)" ]; then
+            echo "資料沒有變動，不建立 commit。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/reports.db data/display_payload.json REPORT.md README.md docs/fx_6m.svg docs/index.html
+          git commit -m "chore: 自動更新外資盤前／盤後報告 ($(date +%Y-%m-%d\ %H:%M\ TPE)) [skip ci]"
+          git push
