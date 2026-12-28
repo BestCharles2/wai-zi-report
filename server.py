@@ -69,7 +69,7 @@ async def lifespan(app: FastAPI):
         task.cancel()
 
 
-app = FastAPI(title="外資盤前／盤後報告", lifespan=lifespan)
+app = FastAPI(title="盤前／盤後報告", lifespan=lifespan)
 
 if STATIC_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")

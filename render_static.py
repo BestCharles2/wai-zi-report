@@ -172,7 +172,7 @@ def _render_report_md(rep: dict[str, Any], include_fx_image: bool = True) -> str
 def build_report_markdown(payload: dict[str, Any]) -> str:
     reports = payload["reports"]
     parts = [
-        "# 外資盤前／盤後報告",
+        "# 盤前／盤後報告",
         "",
         f"更新基準日期：`{payload['today_tpe']}`（台北時間）｜狀態：{payload.get('footer_status') or '—'}",
         "",
