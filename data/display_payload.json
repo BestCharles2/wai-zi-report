@@ -1,25 +1,9 @@
 {
   "today_tpe": "2026-12-30",
-  "data_version": 17,
+  "data_version": 18,
   "footer_status": "盤後資料已齊全",
-  "latest_fx_report_date": "2026-12-24",
+  "latest_fx_report_date": "2026-12-30",
   "fx_history_6m": [
-    {
-      "date": "2026-06-24",
-      "rate": 31.751
-    },
-    {
-      "date": "2026-06-25",
-      "rate": 31.835
-    },
-    {
-      "date": "2026-06-26",
-      "rate": 31.86
-    },
-    {
-      "date": "2026-06-29",
-      "rate": 31.845
-    },
     {
       "date": "2026-06-30",
       "rate": 31.837
@@ -507,6 +491,18 @@
     {
       "date": "2026-12-24",
       "rate": 33.043
+    },
+    {
+      "date": "2026-12-28",
+      "rate": 33.031
+    },
+    {
+      "date": "2026-12-29",
+      "rate": 33.025
+    },
+    {
+      "date": "2026-12-30",
+      "rate": 33.05
     }
   ],
   "reports": [
@@ -523,13 +519,13 @@
       "tsm_adr_pct": null,
       "tsm_adr_date": null,
       "raw_spot_yuan": -16440980663,
-      "fx_date": null,
-      "fx_rate": null,
-      "fx_prev_rate": null,
+      "fx_date": "2026-12-30",
+      "fx_rate": 33.05,
+      "fx_prev_rate": 33.025,
       "tumd_data_date": null,
       "is_complete": true,
-      "content_hash": "f1cb56cf2f7d9c26",
-      "updated_at": "2026-12-30T15:10:40+08:00",
+      "content_hash": "6c8c2b1d91b9db50",
+      "updated_at": "2026-12-30T22:57:55+08:00",
       "created_at": "2026-12-30T15:10:40+08:00",
       "raw_night": {
         "TX": 131,
@@ -556,13 +552,14 @@
         "show_date_row": true,
         "date_short": "12/30（三）",
         "date_slash": "2026/12/30",
-        "show_fx_chart": false,
-        "sources_text": "期交所、證交所",
+        "show_fx_chart": true,
+        "sources_text": "期交所、證交所、中央銀行",
         "signals": {
           "bull": [],
           "bear": [
             "外資日盤期貨偏空操作 -3,020口。",
-            "外資日盤現貨賣超 -164.41億元。"
+            "外資日盤現貨賣超 -164.41億元。",
+            "新台幣匯率貶值 2.5 分，收 33.050 元。"
           ],
           "neutral": []
         }
@@ -723,7 +720,7 @@
         "show_date_row": false,
         "date_short": "12/24（四）",
         "date_slash": "2026/12/24",
-        "show_fx_chart": true,
+        "show_fx_chart": false,
         "sources_text": "期交所、證交所、中央銀行",
         "signals": {
           "bull": [
@@ -1330,5 +1327,5 @@
       }
     }
   ],
-  "generated_at": "2026-12-30T15:10:40+08:00"
+  "generated_at": "2026-12-30T22:57:55+08:00"
 }
