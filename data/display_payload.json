@@ -1,6 +1,6 @@
 {
   "today_tpe": "2026-12-31",
-  "data_version": 18,
+  "data_version": 19,
   "footer_status": "盤後資料已齊全",
   "latest_fx_report_date": "2026-12-30",
   "fx_history_6m": [
@@ -506,6 +506,65 @@
     }
   ],
   "reports": [
+    {
+      "report_date": "2026-12-31",
+      "phase": "postmarket",
+      "night_oi": -64.2,
+      "total_oi": 1615.3,
+      "day_oi": 1679.5,
+      "open_interest": -102579.2,
+      "oi_diff": 1615.2,
+      "spot_amount_yi": -214.71,
+      "prev_spot_yi": null,
+      "tsm_adr_pct": null,
+      "tsm_adr_date": null,
+      "raw_spot_yuan": -21471246986,
+      "fx_date": null,
+      "fx_rate": null,
+      "fx_prev_rate": null,
+      "tumd_data_date": null,
+      "is_complete": true,
+      "content_hash": "4ca2978f769f31d7",
+      "updated_at": "2026-12-31T15:14:06+08:00",
+      "created_at": "2026-12-31T15:14:06+08:00",
+      "raw_night": {
+        "TX": 375,
+        "MTX": 215,
+        "TMF": -9859
+      },
+      "raw_day": {
+        "TX": 1547,
+        "MTX": 618,
+        "TMF": -1725
+      },
+      "raw_open": {
+        "TX": -102910,
+        "MTX": -78,
+        "TMF": 7007
+      },
+      "tumd": null,
+      "missing": null,
+      "display": {
+        "is_today": true,
+        "title_base": "今日盤後資訊",
+        "show_settlement_tag": false,
+        "settlement_tag_text": "",
+        "show_date_row": true,
+        "date_short": "12/31（四）",
+        "date_slash": "2026/12/31",
+        "show_fx_chart": false,
+        "sources_text": "期交所、證交所",
+        "signals": {
+          "bull": [
+            "外資日盤期貨偏多操作 +1,680口。"
+          ],
+          "bear": [
+            "外資日盤現貨賣超 -214.71億元。"
+          ],
+          "neutral": []
+        }
+      }
+    },
     {
       "report_date": "2026-12-30",
       "phase": "postmarket",
@@ -1327,5 +1386,5 @@
       }
     }
   ],
-  "generated_at": "2026-12-31T02:19:18+08:00"
+  "generated_at": "2026-12-31T15:14:06+08:00"
 }
