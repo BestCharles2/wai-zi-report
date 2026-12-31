@@ -1,5 +1,5 @@
 {
-  "today_tpe": "2026-12-31",
+  "today_tpe": "2027-01-01",
   "data_version": 20,
   "footer_status": "盤後資料已齊全",
   "latest_fx_report_date": "2026-12-31",
@@ -545,11 +545,11 @@
       "tumd": null,
       "missing": null,
       "display": {
-        "is_today": true,
-        "title_base": "今日盤後資訊",
+        "is_today": false,
+        "title_base": "2026/12/31 盤後資料",
         "show_settlement_tag": false,
         "settlement_tag_text": "",
-        "show_date_row": true,
+        "show_date_row": false,
         "date_short": "12/31（四）",
         "date_slash": "2026/12/31",
         "show_fx_chart": true,
@@ -1387,5 +1387,5 @@
       }
     }
   ],
-  "generated_at": "2026-12-31T23:12:05+08:00"
+  "generated_at": "2027-01-01T00:22:11+08:00"
 }
