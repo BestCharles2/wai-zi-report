@@ -3,7 +3,7 @@
 <!-- LATEST_REPORT_START -->
 ## 最新報告（自動更新）
 
-> 基準日期：`2027-01-01`（台北時間）｜狀態：期交所日盤限流停止：來源限流或封鎖 (HTTP 403): https://www.taifex.com.tw/cht/3/futContractsDate｜[查看全部歷史報告 →](REPORT.md)
+> 基準日期：`2027-01-02`（台北時間）｜狀態：期交所日盤限流停止：來源限流或封鎖 (HTTP 403): https://www.taifex.com.tw/cht/3/futContractsDate｜[查看全部歷史報告 →](REPORT.md)
 
 ### 2026/12/31 盤後資料
 

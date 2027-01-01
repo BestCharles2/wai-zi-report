@@ -1,6 +1,6 @@
 # 盤前／盤後報告
 
-更新基準日期：`2027-01-01`（台北時間）｜狀態：期交所日盤限流停止：來源限流或封鎖 (HTTP 403): https://www.taifex.com.tw/cht/3/futContractsDate
+更新基準日期：`2027-01-02`（台北時間）｜狀態：期交所日盤限流停止：來源限流或封鎖 (HTTP 403): https://www.taifex.com.tw/cht/3/futContractsDate
 
 ---
 

@@ -1,5 +1,5 @@
 {
-  "today_tpe": "2027-01-01",
+  "today_tpe": "2027-01-02",
   "data_version": 20,
   "footer_status": "期交所日盤限流停止：來源限流或封鎖 (HTTP 403): https://www.taifex.com.tw/cht/3/futContractsDate",
   "latest_fx_report_date": "2026-12-31",
@@ -1387,5 +1387,5 @@
       }
     }
   ],
-  "generated_at": "2027-01-01T23:42:24+08:00"
+  "generated_at": "2027-01-02T00:38:28+08:00"
 }
